@@ -1,4 +1,4 @@
-"""Model Regression Detection System (mlreliability)."""
+"""ML Training Reliability & Debugging Toolkit (mlreliability)."""
 
 __version__ = "0.1.0"
 

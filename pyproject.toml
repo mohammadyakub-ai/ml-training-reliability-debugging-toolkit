@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ml-training-reliability-toolkit"
 version = "0.1.0"
-description = "Model Regression Detection System: deterministic PyTorch training reliability, failure injection, numerical monitoring, recovery and checkpoint verification"
+description = "ML Training Reliability & Debugging Toolkit: deterministic PyTorch training, failure injection, numerical monitoring, recovery, regression detection and checkpoint verification"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

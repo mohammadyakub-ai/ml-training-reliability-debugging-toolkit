@@ -1,8 +1,8 @@
 <div align="center">
 
-# Model Regression Detection System
+# ML Training Reliability & Debugging Toolkit
 
-**A deterministic PyTorch training reliability lab — inject failures, detect regressions, and prove recovery with evidence.**
+**A deterministic PyTorch training reliability lab — inject failures, catch training regressions, and prove recovery with evidence.**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)
