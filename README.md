@@ -1,4 +1,29 @@
+<div align="center">
+
 # Model Regression Detection System
+
+**A deterministic PyTorch training reliability lab — inject failures, detect regressions, and prove recovery with evidence.**
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-215%20passing-brightgreen?logo=pytest&logoColor=white)
+![CPU First](https://img.shields.io/badge/CPU--First-verified-success)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
+<p>
+  <a href="#features">Features</a> •
+  <a href="#results-at-a-glance">Results</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#cli-usage">Usage</a> •
+  <a href="#measured-results">Experiments</a> •
+  <a href="#known-limitations">Limitations</a>
+</p>
+
+</div>
+
+---
 
 A deterministic, evidence-driven PyTorch system for detecting training regressions and numerical failures, applying bounded recovery, and verifying whether recovery actually worked. Failures are injected at fixed seeded epoch/batch positions so every result is traceable to measured evidence.
 
