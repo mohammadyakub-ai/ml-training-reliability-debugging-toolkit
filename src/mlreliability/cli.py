@@ -1,4 +1,4 @@
-"""Command-line interface for the ML Training Reliability & Debugging Toolkit."""
+"""Command-line interface for the Model Regression Detection System."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ DEFAULT_EXPERIMENTS_CONFIG = "configs/experiments.yaml"
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m mlreliability.cli",
-        description="ML Training Reliability & Debugging Toolkit",
+        description="Model Regression Detection System",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
