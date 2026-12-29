@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-training-reliability-toolkit"
+version = "0.1.0"
+description = "ML Training Reliability & Debugging Toolkit: training engine, numerical monitoring, recovery and controlled failure injection"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.0",
+  "numpy>=1.24",
+  "matplotlib>=3.7",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+mlreliability = "mlreliability.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,137 @@
+# Experiment suite: one stable baseline and controlled failure scenarios.
+base:
+  seed: 42
+
+  data:
+    n_samples: 3000
+    input_dim: 5
+    output_dim: 1
+    noise_std: 0.1
+    train_ratio: 0.7
+    val_ratio: 0.15
+    test_ratio: 0.15
+    seed: 42
+
+  model:
+    hidden_dims: [64, 64]
+    activation: relu
+
+  training:
+    epochs: 50
+    batch_size: 96
+    lr: 0.001
+    weight_decay: 0.0
+    grad_clip_norm: 1.0
+    device: auto
+    shuffle: true
+
+  monitoring:
+    gradient_norm_warn_threshold: 10.0
+    max_consecutive_nonfinite_batches: 128
+    check_inputs: true
+
+  recovery:
+    lr_reduction_enabled: true
+    lr_patience: 4
+    lr_factor: 0.5
+    min_lr: 0.00001
+    lr_min_delta: 0.0001
+    early_stopping_enabled: true
+    early_stopping_patience: 25
+    early_stopping_min_delta: 0.0001
+    restore_best_weights: true
+
+  checkpoint:
+    enabled: true
+    directory: results/checkpoints
+    save_latest: true
+    save_best: true
+
+  evaluation:
+    recovery_val_loss_relative_tolerance: 0.25
+    resume_equivalence_atol: 0.000001
+
+experiments:
+  baseline:
+    description: "Stable baseline: lr=0.001, gradient clipping at norm 1.0, LR guard, early stopping and best-weight restoration."
+    scenario: baseline
+    overrides: {}
+
+  nan_inf_loss:
+    description: "Inject NaN, +Inf and -Inf losses at fixed epoch/batch positions while training otherwise follows the baseline."
+    scenario: nonfinite_loss
+    failure_injection:
+      type: nonfinite_loss
+      injections:
+        - {epoch: 4, batch_index: 3, kind: nan}
+        - {epoch: 8, batch_index: 7, kind: inf}
+        - {epoch: 12, batch_index: 12, kind: neg_inf}
+
+  exploding_gradients:
+    description: "Multiply the loss and all gradients at epoch 6 batch 4 by 1000000.0; gradient clipping is enabled."
+    scenario: exploding_gradients
+    failure_injection:
+      type: exploding_gradients
+      injections:
+        - {epoch: 6, batch_index: 4, loss_scale: 1000000.0}
+
+  exploding_gradients_no_clip:
+    description: "Control: same large-gradient injection as exploding_gradients, but gradient clipping is disabled."
+    scenario: exploding_gradients
+    is_control: true
+    overrides:
+      training:
+        grad_clip_norm: null
+    failure_injection:
+      type: exploding_gradients
+      injections:
+        - {epoch: 6, batch_index: 4, loss_scale: 1000000.0}
+
+  unstable_learning_rate:
+    description: "Deliberately high initial lr=0.1 with LR reduction (patience 2, factor 0.3), early stopping and best-weight restoration."
+    scenario: unstable_learning_rate
+    overrides:
+      training:
+        lr: 0.1
+      recovery:
+        lr_patience: 2
+        lr_factor: 0.3
+        early_stopping_patience: 25
+        early_stopping_min_delta: 0.0001
+    failure_injection:
+      type: unstable_learning_rate
+
+  unstable_learning_rate_severe:
+    description: "Severe unstable run: lr=1.0 with the same recovery configuration. Used to test whether recovery can fail honestly."
+    scenario: unstable_learning_rate
+    overrides:
+      training:
+        lr: 1.0
+      recovery:
+        lr_patience: 2
+        lr_factor: 0.3
+        early_stopping_patience: 25
+        early_stopping_min_delta: 0.0001
+    failure_injection:
+      type: unstable_learning_rate
+
+  unstable_learning_rate_no_recovery:
+    description: "Control: lr=0.1 with LR reduction, early stopping, best-weight restoration and gradient clipping disabled."
+    scenario: unstable_learning_rate
+    is_control: true
+    overrides:
+      training:
+        lr: 0.1
+        grad_clip_norm: null
+      recovery:
+        lr_reduction_enabled: false
+        early_stopping_enabled: false
+        restore_best_weights: false
+    failure_injection:
+      type: unstable_learning_rate
+
+  invalid_input:
+    description: "Run malformed batches through the input gate (NaN/Inf, wrong dimensions, empty batch, mismatched lengths), then train on clean data."
+    scenario: invalid_input
+    failure_injection:
+      type: invalid_input

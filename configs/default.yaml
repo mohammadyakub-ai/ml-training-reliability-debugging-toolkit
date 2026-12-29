@@ -1,0 +1,51 @@
+# Default configuration for a single reliable training run.
+seed: 42
+
+data:
+  n_samples: 4000
+  input_dim: 5
+  output_dim: 1
+  noise_std: 0.1
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+
+model:
+  hidden_dims: [64, 64]
+  activation: relu
+
+training:
+  epochs: 60
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.0
+  grad_clip_norm: 1.0
+  device: auto
+  shuffle: true
+
+monitoring:
+  gradient_norm_warn_threshold: 10.0
+  max_consecutive_nonfinite_batches: 128
+  check_inputs: true
+
+recovery:
+  lr_reduction_enabled: true
+  lr_patience: 4
+  lr_factor: 0.5
+  min_lr: 0.00001
+  lr_min_delta: 0.0001
+  early_stopping_enabled: true
+  early_stopping_patience: 20
+  early_stopping_min_delta: 0.0001
+  restore_best_weights: true
+
+checkpoint:
+  enabled: true
+  directory: results/checkpoints
+  save_latest: true
+  save_best: true
+
+evaluation:
+  recovery_val_loss_relative_tolerance: 0.25
+  resume_equivalence_atol: 0.000001

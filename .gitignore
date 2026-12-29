@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Large binary training checkpoints can be regenerated; reports/plots are kept as deliverables.
+results/checkpoints/
+
+# Local documentation and private notes kept out of GitHub.
+docs/
+AGENTS.md
+engineering-notes.md
